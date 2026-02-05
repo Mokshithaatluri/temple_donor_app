@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Donor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="normal-page">
+
+<nav class="navbar">
+    <div class="logo">🕉️ Admin Dashboard</div>
+    <div class="nav-links">
+        <a href="/donors">View Donors</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="form-container">
+    <h2>Add Donor</h2>
+
+    <form method="post" class="admin-form">
+        <input type="text" name="name" placeholder="Donor Name" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+
+        <select name="payment_mode">
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Bank Transfer</option>
+        </select>
+
+        <input type="text" name="transaction_id" placeholder="Transaction ID (Optional)">
+        <input type="date" name="date" required>
+
+        <button class="btn-primary">Add Donor</button>
+    </form>
+</div>
+
+</body>
+</html>

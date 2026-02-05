@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="normal-page">
+
+<nav class="navbar">
+    <div class="logo">🕉️ Shiva Temple</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a class="active" href="/donors">Donors</a>
+        {% if session.get("admin") %}
+        <a href="/logout">Logout</a>
+        {% endif %}
+    </div>
+</nav>
+
+<h2 class="page-title">🙏 Sacred Donors</h2>
+
+<!-- 🔍 SEARCH BOX -->
+<div class="search-box">
+    <form method="get">
+        <input
+            type="text"
+            name="search"
+            placeholder="🔍 Search donor by name..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- 👥 DONOR GRID -->
+<div class="donor-grid">
+{% if donors %}
+{% for donor in donors %}
+    <div class="donor-card">
+        <h3>{{ donor.name }}</h3>
+        <p class="amount">₹ {{ donor.amount }}</p>
+
+        <a href="/donor/{{ donor.id }}" class="btn-secondary">
+            Payment Details
+        </a>
+
+        {% if session.get("admin") %}
+        <a href="/admin/delete/{{ donor.id }}"
+           class="btn-danger"
+           onclick="return confirm('Delete this donor?');">
+            Delete
+        </a>
+        {% endif %}
+    </div>
+{% endfor %}
+{% else %}
+    <p class="no-results">No donors found.</p>
+{% endif %}
+</div>
+
+</body>
+</html>

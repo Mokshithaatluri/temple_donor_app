@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="normal-page">
+
+<nav class="navbar">
+    <div class="logo">🕉️ Payment Details</div>
+</nav>
+
+<div class="details-container">
+    <div class="detail-row"><span>Name</span><span>{{ donor.name }}</span></div>
+    <div class="detail-row"><span>Amount</span><span>₹ {{ donor.amount }}</span></div>
+    <div class="detail-row"><span>Payment Mode</span><span>{{ donor.payment_mode }}</span></div>
+
+    {% if donor.transaction_id %}
+    <div class="detail-row"><span>Transaction ID</span><span>{{ donor.transaction_id }}</span></div>
+    {% endif %}
+
+    <div class="detail-row"><span>Date</span><span>{{ donor.date }}</span></div>
+
+    <a href="/donors" class="btn-secondary back-btn">← Back</a>
+</div>
+
+</body>
+</html>
